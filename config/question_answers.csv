@@ -1,0 +1,379 @@
+Question,Answers,Mark
+Age,<18,5
+Age,18 - 35,3
+Age,35 - 49,1
+Age,50 - 59,2
+Age,60 and above,4
+How long have you been living in this village? ,0-5 years,4
+How long have you been living in this village? ,6 to 15 years,3
+How long have you been living in this village? ,16 to 30 years,2
+How long have you been living in this village? ,More than 30 years,1
+Educational Level,Illiterate,5
+Educational Level,Able to read and write but no formal schooling,4
+Educational Level,Primary schooling,4
+Educational Level,Secondary schooling,3
+Educational Level,High school,3
+Educational Level,"Diploma (ITI/Polytechnic/teacher training, etc)",2
+Educational Level,Graduate,1
+Educational Level,Post graduate and above,1
+Educational Level,"Professional degree (BE, BL, MBBS, Agri)",1
+Caste category,SC,4
+Caste category,ST,5
+Caste category,MBC,3
+Caste category,BC,2
+Caste category,General,1
+Caste category,Unwilling to say,3
+Marital status,Single,2
+Marital status,Married,1
+Marital status,Unmarried,2
+Marital status,Separated,4
+Marital status,Widowed,5
+Marital status,Single/ Currently Unmarried,2
+What is your primary occupation (that you engage in for more than 6 months in a year)?,Unemployed,5
+What is your primary occupation (that you engage in for more than 6 months in a year)?,"Farming (food crops. Cash crops, horticulture etc) ",3
+What is your primary occupation (that you engage in for more than 6 months in a year)?,Daily wage worker in agriculture,4
+What is your primary occupation (that you engage in for more than 6 months in a year)?,Livestock rearer,2
+What is your primary occupation (that you engage in for more than 6 months in a year)?,Non farm daily wage workers,3
+What is your primary occupation (that you engage in for more than 6 months in a year)?,Self-employed/business,1
+What is your primary occupation (that you engage in for more than 6 months in a year)?,Salaried professional,1
+What is your primary occupation (that you engage in for more than 6 months in a year)?,Homemaker,4
+What is your primary occupation (that you engage in for more than 6 months in a year)?,Others,3
+What is your secondary occupation (that you engage in for less than 6 months in a year)?,None,5
+What is your secondary occupation (that you engage in for less than 6 months in a year)?,MGNREGA,3
+What is your secondary occupation (that you engage in for less than 6 months in a year)?,Farming,1
+What is your secondary occupation (that you engage in for less than 6 months in a year)?,Daily wage work in agriculture,4
+What is your secondary occupation (that you engage in for less than 6 months in a year)?,Daily wage work in non-farm,2
+What is your secondary occupation (that you engage in for less than 6 months in a year)?,Others,1
+Primary source of household income,Agriculture and allied activities,5
+Primary source of household income,"Non-agriculture activities (Manufacturing/Industry or service sector, business/trade, wage labour)",2
+"Do you Operate any agricultural land, if yes, what is the size of the landholding?",Landless,5
+"Do you Operate any agricultural land, if yes, what is the size of the landholding?",Less than 1 acre,4
+"Do you Operate any agricultural land, if yes, what is the size of the landholding?",1-2.5 acres,4
+"Do you Operate any agricultural land, if yes, what is the size of the landholding?",2.5 to 5 acres,3
+"Do you Operate any agricultural land, if yes, what is the size of the landholding?",5-10 acres,2
+"Do you Operate any agricultural land, if yes, what is the size of the landholding?",More than 10 acres,1
+"If your household owns agricultural land, whose name is the agricultural land patta in?",Only Self,1
+"If your household owns agricultural land, whose name is the agricultural land patta in?",Only in Spouse name,3
+"If your household owns agricultural land, whose name is the agricultural land patta in?",Only in male members ,5
+"If your household owns agricultural land, whose name is the agricultural land patta in?",Only in Female members,2
+"If your household owns agricultural land, whose name is the agricultural land patta in?",Both male & female members,2
+"If your household owns agricultural land, whose name is the agricultural land patta in?",Not applicable/ Landless,5
+What are all the impacts of climate change in agriculture? ,Changes in cropping patterns,2
+What are all the impacts of climate change in agriculture? ,Shifting cropping cycles,2
+What are all the impacts of climate change in agriculture? ,Degradation of soil quality,2
+What are all the impacts of climate change in agriculture? ,Water scarcity,5
+What are all the impacts of climate change in agriculture? ,Crop loss,5
+What are all the impacts of climate change in agriculture? ,Labour shortage,3
+What are all the impacts of climate change in agriculture? ,New forms of pests and diseases,4
+What are all the impacts of climate change in agriculture? ,Livestock health issues,4
+What are all the impacts of climate change in agriculture? ,Others,3
+How many years have you been involved in farming? ,0 – 5 years,5
+How many years have you been involved in farming? ,6 – 10 years,4
+How many years have you been involved in farming? ,11 – 25 years,3
+How many years have you been involved in farming? ,Above 25 years,2
+"How frequently is water available in ponds, lakes, or tanks for domestic use? ",Throughout a year (Perennial),1
+"How frequently is water available in ponds, lakes, or tanks for domestic use? ",Only when there is heavy rain (Extreme Events),4
+"How frequently is water available in ponds, lakes, or tanks for domestic use? ",October to December (NEM),3
+"How frequently is water available in ponds, lakes, or tanks for domestic use? ",June to September (SWM),3
+"How frequently is water available in ponds, lakes, or tanks for domestic use? ",Never (Dry Condition),5
+What is the average depth required to access groundwater in your area? ,< 50 ft,1
+What is the average depth required to access groundwater in your area? ,50 – 100 ft,2
+What is the average depth required to access groundwater in your area? ,100 – 250 ft,3
+What is the average depth required to access groundwater in your area? ,250 – 500 ft,4
+What is the average depth required to access groundwater in your area? ,> 500 ft,5
+Which type of irrigation is primarily used for crop cultivation in your area? ,Ponds,1
+Which type of irrigation is primarily used for crop cultivation in your area? ,Lakes,1
+Which type of irrigation is primarily used for crop cultivation in your area? ,Tanks,1
+Which type of irrigation is primarily used for crop cultivation in your area? ,Open Wells,4
+Which type of irrigation is primarily used for crop cultivation in your area? ,Bore Wells,3
+Which type of irrigation is primarily used for crop cultivation in your area? ,Rivers,1
+Which type of irrigation is primarily used for crop cultivation in your area? ,Rainfed,5
+"On average, how many hours do women in your household spend collecting water?",<1 hr,1
+"On average, how many hours do women in your household spend collecting water?",1 - 2 hrs,3
+"On average, how many hours do women in your household spend collecting water?",> 2 hrs,5
+How long you/your family member travel to fetch water from open wells for your domestic purpose? ,< 0.5 km,2
+How long you/your family member travel to fetch water from open wells for your domestic purpose? ,0.5 to 1 km,4
+How long you/your family member travel to fetch water from open wells for your domestic purpose? ,> 1 km,5
+How long you/your family member travel to fetch water from open wells for your domestic purpose? ,In home,1
+How long you/your family member travel to fetch water from open wells for your domestic purpose? ,Never go,3
+Which crops are you currently cultivating on your land? ,Maize,2
+Which crops are you currently cultivating on your land? ,Rice,5
+Which crops are you currently cultivating on your land? ,Cotton,2
+Which crops are you currently cultivating on your land? ,Sugarcane,5
+Which crops are you currently cultivating on your land? ,Sorgham,2
+Which crops are you currently cultivating on your land? ,Blackgram,2
+Which crops are you currently cultivating on your land? ,"Minor Millets (Kuthiraivalli, samai,etc)",1
+Which crops are you currently cultivating on your land? ,Greengram,2
+Which crops are you currently cultivating on your land? ,Coconut,3
+Which crops are you currently cultivating on your land? ,Mango,2
+Which crops are you currently cultivating on your land? ,Others,3
+Have climate-related events increased your daily workloads in agriculture?,Yes,5
+Have climate-related events increased your daily workloads in agriculture?,No,1
+" In your opinion, who in the household is most affected by climate hazards?",Men,2
+" In your opinion, who in the household is most affected by climate hazards?",Women,4
+" In your opinion, who in the household is most affected by climate hazards?",Both equally,3
+" In your opinion, who in the household is most affected by climate hazards?",Children,5
+" In your opinion, who in the household is most affected by climate hazards?",Elderly,5
+What type of house do you live in,Own house – Concrete (Pucca),1
+What type of house do you live in,Own house – Kutcha (mud/thatch),4
+What type of house do you live in,Rented house – Concrete,2
+What type of house do you live in,Rented house – Kutcha,4
+What type of house do you live in,Government-provided housing,3
+What type of house do you live in,Temporary structure (hut/shack),5
+What type of house do you live in,Others,2
+How many of your family members regularly work in farm land? ,1,1
+How many of your family members regularly work in farm land? ,2,2
+How many of your family members regularly work in farm land? ,3,3
+How many of your family members regularly work in farm land? ,4,4
+How many of your family members regularly work in farm land? ,5,5
+How many of your family members regularly work in farm land? ,Others,3
+What is your main task in agriculture field? ,Land Preparation,1
+What is your main task in agriculture field? ,Harvesting,2
+What is your main task in agriculture field? ,Irrigating the field,1
+What is your main task in agriculture field? ,Transplanting,2
+What is your main task in agriculture field? ,Weeding/Hoeing,2
+What is your main task in agriculture field? ,2 activities,3
+What is your main task in agriculture field? ,3 activities,4
+What is your main task in agriculture field? ,More than 4 activities,5
+What is your primary source of drinking water? ,Tap Water,1
+What is your primary source of drinking water? ,Open Wells,3
+What is your primary source of drinking water? ,River,5
+What is your primary source of drinking water? ,Borewells/Hand Pumps,3
+What is your primary source of drinking water? ,Tanks/Ponds,5
+Who is primarily responsible for obtaining drinking water in your household? ,Men,2
+Who is primarily responsible for obtaining drinking water in your household? ,Women,3
+Who is primarily responsible for obtaining drinking water in your household? ,Children,5
+Who is primarily responsible for obtaining drinking water in your household? ,Elderly Family Member,5
+Who is primarily responsible for obtaining drinking water in your household? ,Shared Responsibility,1
+How often do you receive water from the tap in your household in a week? ,Daily,1
+How often do you receive water from the tap in your household in a week? ,Twice a week,2
+How often do you receive water from the tap in your household in a week? ,Once in a week,3
+How often do you receive water from the tap in your household in a week? ,Once in two weeks,4
+How often do you receive water from the tap in your household in a week? ,No tap connections,5
+"How frequently do you collect water from ponds, lakes, or tanks for domestic use in a week?",Daily,5
+"How frequently do you collect water from ponds, lakes, or tanks for domestic use in a week?",Once in a week,3
+"How frequently do you collect water from ponds, lakes, or tanks for domestic use in a week?",Twice a week,4
+"How frequently do you collect water from ponds, lakes, or tanks for domestic use in a week?",Never,1
+"In your household, who plays the main role for irrigating the agriculture crop fields? ",Women,5
+"In your household, who plays the main role for irrigating the agriculture crop fields? ",Men,3
+"In your household, who plays the main role for irrigating the agriculture crop fields? ",Shared Responsibility,1
+"Who in your household has the primary responsibility of maintaining, using and managing water resources?",Women,5
+"Who in your household has the primary responsibility of maintaining, using and managing water resources?",Men,2
+"Who in your household has the primary responsibility of maintaining, using and managing water resources?",Both,1
+Who is the most vulnerable to collect water for domestic and used for farming purposes? ,Women,5
+Who is the most vulnerable to collect water for domestic and used for farming purposes? ,Men,3
+Who is the most vulnerable to collect water for domestic and used for farming purposes? ,Both,1
+Who is the most vulnerable to collect water for domestic and used for farming purposes? ,None,1
+What activities in your home or region are most impacted by climate change?,"Household chores (cooking, cleaning, water collection, etc.)",5
+What activities in your home or region are most impacted by climate change?,Agriculture / Farming activities,4
+What activities in your home or region are most impacted by climate change?,Sanitation and hygiene practices,3
+What activities in your home or region are most impacted by climate change?,Livestock,4
+"Have any members of your household migrated temporarily or permanently in the last 10 years due to climate-related reasons (drought, flood, cyclones)",Yes - Permanently,3
+"Have any members of your household migrated temporarily or permanently in the last 10 years due to climate-related reasons (drought, flood, cyclones)",Yes – Temporally ,5
+"Have any members of your household migrated temporarily or permanently in the last 10 years due to climate-related reasons (drought, flood, cyclones)",No,2
+Which of these household economic assets come under most stress due to climate change?,House building,4
+Which of these household economic assets come under most stress due to climate change?,Land,3
+Which of these household economic assets come under most stress due to climate change?,Crops,5
+Which of these household economic assets come under most stress due to climate change?,Large ruminants ,4
+Which of these household economic assets come under most stress due to climate change?,Small ruminants ,4
+Which of these household economic assets come under most stress due to climate change?,"Agriculture infrastructure like storage spaces, animal sheds, processing sheds",2
+Which of these household economic assets come under most stress due to climate change?,Equipment/machineries,2
+Which of these household economic assets come under most stress due to climate change?,"Water resources like tanks, wells ",3
+Which of these household economic assets come under most stress due to climate change?,"Households and its moveable assets like refrigerator, TV, washing machine etc",2
+Which of these household economic assets come under most stress due to climate change?,Vehicles,2
+"During climate-related stress (drought, flood, etc.), who has greater control over resources needed for coping—such as savings, livestock decisions, or selling produce?",Male member,5
+"During climate-related stress (drought, flood, etc.), who has greater control over resources needed for coping—such as savings, livestock decisions, or selling produce?",Woman member,3
+"During climate-related stress (drought, flood, etc.), who has greater control over resources needed for coping—such as savings, livestock decisions, or selling produce?",Both equally,1
+"In your opinion, to what extent does limited access to water resources increased women’s vulnerability to climate hazards?",Strongly Agree,5
+"In your opinion, to what extent does limited access to water resources increased women’s vulnerability to climate hazards?",Agree,4
+"In your opinion, to what extent does limited access to water resources increased women’s vulnerability to climate hazards?",Not sure,3
+"In your opinion, to what extent does limited access to water resources increased women’s vulnerability to climate hazards?",Disagree,2
+"In your opinion, to what extent does limited access to water resources increased women’s vulnerability to climate hazards?",Strongly Disagree,1
+Who mainly decides what actions to take when climate hazards affect farming or household activities?,Male household head,5
+Who mainly decides what actions to take when climate hazards affect farming or household activities?,Female household head,3
+Who mainly decides what actions to take when climate hazards affect farming or household activities?,Elderly male members,5
+Who mainly decides what actions to take when climate hazards affect farming or household activities?,Elderly female member,3
+Who mainly decides what actions to take when climate hazards affect farming or household activities?,Jointly,1
+How often have crop cycles on your farm/field been affected due to climate hazards in the last 10 years?,1 time,2
+How often have crop cycles on your farm/field been affected due to climate hazards in the last 10 years?,2-4 times,3
+How often have crop cycles on your farm/field been affected due to climate hazards in the last 10 years?,5-7 times,4
+How often have crop cycles on your farm/field been affected due to climate hazards in the last 10 years?,8-10 times,5
+"Have climate-related events increased your daily workloads in the household (like increased chores- cleaning, care work etc in your home)?",Yes,5
+"Have climate-related events increased your daily workloads in the household (like increased chores- cleaning, care work etc in your home)?",No,1
+Which crop is highly affected due to climate change in the village?,Maize,5
+Which crop is highly affected due to climate change in the village?,Rice,5
+Which crop is highly affected due to climate change in the village?,Cotton,5
+Which crop is highly affected due to climate change in the village?,Sugarcane,5
+Which crop is highly affected due to climate change in the village?,Sorgham,5
+Which crop is highly affected due to climate change in the village?,Pulses,5
+Which crop is highly affected due to climate change in the village?,"Minor Millets (Kuthiraivalli, samai, etc)",5
+Which crop is highly affected due to climate change in the village?,Others,5
+What percentage of your total annual household income is dependent on agriculture? (reference period last 10 years) ,Less than 25,2
+What percentage of your total annual household income is dependent on agriculture? (reference period last 10 years) ,50,3
+What percentage of your total annual household income is dependent on agriculture? (reference period last 10 years) ,75,4
+What percentage of your total annual household income is dependent on agriculture? (reference period last 10 years) ,100,5
+What percentage of your total annual household income is dependent on agriculture? (reference period last 10 years) ,Not dependent,1
+What are the key challenges faced in your village in the last 10 years resulting from extreme climate events? ,Infrastructure,3
+What are the key challenges faced in your village in the last 10 years resulting from extreme climate events? ,Investment Risks,2
+What are the key challenges faced in your village in the last 10 years resulting from extreme climate events? ,Agriculture loss,5
+What are the key challenges faced in your village in the last 10 years resulting from extreme climate events? ,Health Costs,5
+What are the key challenges faced in your village in the last 10 years resulting from extreme climate events? ,"Natural Resource degradation like land, water, soil",4
+How many hours’ women in your household are working in agricultural field? ,< 1 Hours,1
+How many hours’ women in your household are working in agricultural field? ,1 - 3 Hours,2
+How many hours’ women in your household are working in agricultural field? ,3 - 5 Hours,3
+How many hours’ women in your household are working in agricultural field? ,5 - 8 Hours,4
+How many hours’ women in your household are working in agricultural field? ,> 8 Hours,5
+Do women have equal social access to water sources compared to men?,Yes,1
+Do women have equal social access to water sources compared to men?,No,5
+Do women have equal social access to water sources compared to men?,May be,3
+How long you/your family member travel to fetch water from ponds/lakes/tanks? ,< 0.5 km,3
+How long you/your family member travel to fetch water from ponds/lakes/tanks? ,0.5 to 1 km,4
+How long you/your family member travel to fetch water from ponds/lakes/tanks? ,> 1 km,5
+How long you/your family member travel to fetch water from ponds/lakes/tanks? ,Never go,1
+How would you rate the safety of women during domestic and irrigation water collection?,Not safe,5
+How would you rate the safety of women during domestic and irrigation water collection?,Less safe,4
+How would you rate the safety of women during domestic and irrigation water collection?,Moderate safe,3
+How would you rate the safety of women during domestic and irrigation water collection?,Extremely safe,1
+Are there any conflicts over water resources within your household or community? ,Conflicts within the household,5
+Are there any conflicts over water resources within your household or community? ,Conflict between households,4
+Are there any conflicts over water resources within your household or community? ,Conflicts in the neighborhood,3
+Are there any conflicts over water resources within your household or community? ,Conflict between two groups,4
+Are there any conflicts over water resources within your household or community? ,No conflicts,1
+Do you receive governmental subsidies? Specify the mention? ,Yes,1
+Do you receive governmental subsidies? Specify the mention? ,No,5
+Do you receive governmental subsidies? Specify the mention? ,Others,3
+"Who in your household usually receives information about weather forecasts, crop advisories, or disaster warnings?",Male member,4
+"Who in your household usually receives information about weather forecasts, crop advisories, or disaster warnings?",Woman member,2
+"Who in your household usually receives information about weather forecasts, crop advisories, or disaster warnings?",Both ,1
+"Who in your household usually receives information about weather forecasts, crop advisories, or disaster warnings?",None,5
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",Family member,3
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",Relatives/ Friends,3
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",SHG members,2
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",Panchayat members/officials,1
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",Agriculture extension officer,1
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",KVK,1
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",NGO staff,2
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",Mobile phone companies,3
+"How do you receive climate information like weather forecasts, crop advisories, or disaster warnings?",Others,3
+Do you feel you have enough knowledge and access to information to cope with climate hazards?,Yes,1
+Do you feel you have enough knowledge and access to information to cope with climate hazards?,No,5
+Do you feel you have enough knowledge and access to information to cope with climate hazards?,Partly,3
+To what extent are you involved in post harvesting/ processing crops into value added product ,Low,5
+To what extent are you involved in post harvesting/ processing crops into value added product ,Moderate,3
+To what extent are you involved in post harvesting/ processing crops into value added product ,High,1
+Have you converted agricultural land to horticultural land?,Yes,1
+Have you converted agricultural land to horticultural land?,No,5
+Have you converted agricultural land to horticultural land?,Partly,3
+Have you left agricultural land uncultivated at least once in the last 10 years,Yes,5
+Have you left agricultural land uncultivated at least once in the last 10 years,No,1
+Who is more aware of adaptation strategies in agriculture and water resources?,Men,3
+Who is more aware of adaptation strategies in agriculture and water resources?,Women,2
+Who is more aware of adaptation strategies in agriculture and water resources?,Both,1
+Who has more access to mobiles and laptops for weather forecast in your household or community? ,Men,4
+Who has more access to mobiles and laptops for weather forecast in your household or community? ,Women,2
+Who has more access to mobiles and laptops for weather forecast in your household or community? ,Both,1
+Who has more access to mobiles and laptops for weather forecast in your household or community? ,No mobile phone,5
+Do you require seasonal water treatment for domestic purposes?,Yes,5
+Do you require seasonal water treatment for domestic purposes?,No,1
+What economic coping strategies do you use to manage the impacts of climate change?,Savings use,3
+What economic coping strategies do you use to manage the impacts of climate change?,Loan taking,4
+What economic coping strategies do you use to manage the impacts of climate change?,Assets selling,5
+What economic coping strategies do you use to manage the impacts of climate change?,Migration,2
+What economic coping strategies do you use to manage the impacts of climate change?,Alternative income,1
+What adaptation skills do you think are needed to cope with climate change impacts? ,New agriculture methods,1
+What adaptation skills do you think are needed to cope with climate change impacts? ,Alternative livelihoods,1
+What adaptation skills do you think are needed to cope with climate change impacts? ,Technical skills,2
+What adaptation skills do you think are needed to cope with climate change impacts? ,Financial management,2
+What adaptation skills do you think are needed to cope with climate change impacts? ,Digital literacy,3
+What adaptation skills do you think are needed to cope with climate change impacts? ,Others,3
+Whose involvement is greater in taking measures to increase the availability and capacity of water resources? ,Women WUAs/FPOs,1
+Whose involvement is greater in taking measures to increase the availability and capacity of water resources? ,Men WUAs/FPOs,4
+Whose involvement is greater in taking measures to increase the availability and capacity of water resources? ,Panchayat Member representatives,2
+Whose involvement is greater in taking measures to increase the availability and capacity of water resources? ,Government Officials,2
+Whose involvement is greater in taking measures to increase the availability and capacity of water resources? ,Private/NGOs,3
+Whose involvement is greater in taking measures to increase the availability and capacity of water resources? ,None,5
+Do you think workforce program like MGNREGA have enhanced the livelihoods of women? ,"Yes, significantly enhanced livelihoods",1
+Do you think workforce program like MGNREGA have enhanced the livelihoods of women? ,"Yes, moderately enhanced livelihoods",2
+Do you think workforce program like MGNREGA have enhanced the livelihoods of women? ,"Yes, but only slightly enhanced livelihoods",3
+Do you think workforce program like MGNREGA have enhanced the livelihoods of women? ,"No, it has not enhanced livelihoods",5
+Do you think workforce program like MGNREGA have enhanced the livelihoods of women? ,Not sure ,3
+Do you think interventions to support women’s collectives like SHGs have enhanced the livelihoods of women? ,"Yes, significantly enhanced livelihoods",1
+Do you think interventions to support women’s collectives like SHGs have enhanced the livelihoods of women? ,"Yes, moderately enhanced livelihoods",2
+Do you think interventions to support women’s collectives like SHGs have enhanced the livelihoods of women? ,"Yes, but only slightly enhanced livelihoods",3
+Do you think interventions to support women’s collectives like SHGs have enhanced the livelihoods of women? ,"No, it has not enhanced livelihoods",5
+Do you think interventions to support women’s collectives like SHGs have enhanced the livelihoods of women? ,Not sure ,3
+Are you rearing livestock’s in your home? ,Yes,1
+Are you rearing livestock’s in your home? ,No,5
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,No involvement,5
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,Less involvement,4
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,Moderate involvement,3
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,High involvement,2
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,Extremely involvement,1
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,Very great extent,1
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,Great Extent,2
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,Moderate Extent,3
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,Small Extent,4
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,No contribution,5
+Are you changing crop varieties regularly to cope with climate change? ,Yes,1
+Are you changing crop varieties regularly to cope with climate change? ,No,5
+"Do women have access to climate risk information through local institutions like SHGs, collectives Panchayats? ",Yes,1
+"Do women have access to climate risk information through local institutions like SHGs, collectives Panchayats? ",No,5
+"Do women have access to climate risk information through local institutions like SHGs, collectives Panchayats? ",May be,3
+"Who in your household is primarily responsible for ensuring that your family has access to food and agricultural inputs, secure shelter, and mobility to escape during extreme events?",Men,4
+"Who in your household is primarily responsible for ensuring that your family has access to food and agricultural inputs, secure shelter, and mobility to escape during extreme events?",Women,3
+"Who in your household is primarily responsible for ensuring that your family has access to food and agricultural inputs, secure shelter, and mobility to escape during extreme events?",Both,1
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",Very low,5
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",Low,4
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",Moderate,3
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",High,2
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",Very High,1
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",Very low,5
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",Low,4
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",Moderate,3
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",High,2
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",Very High,1
+Who in your opinion is more likely to make decisions on innovations for institutional support? ,Men,4
+Who in your opinion is more likely to make decisions on innovations for institutional support? ,Women,3
+Who in your opinion is more likely to make decisions on innovations for institutional support? ,Both,1
+Who in your opinion is more likely to make decisions on innovations for institutional support? ,None,5
+Who in your village have more Awareness on dissemination of Climate Risk Information at field-level?,Men,4
+Who in your village have more Awareness on dissemination of Climate Risk Information at field-level?,Women,2
+Who in your village have more Awareness on dissemination of Climate Risk Information at field-level?,Both,1
+Who in your village have more Awareness on dissemination of Climate Risk Information at field-level?,None,5
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,No involvement,5
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,Less involvement,4
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,Moderate involvement,3
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,High involvement,2
+How would you rate the involvement of women in resolving conflicts through active participation in decision-making in your village in the last 5 years? ,Extremely involvement,1
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,very great extent,1
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,great extent,2
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,moderate extent,3
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,small extent,4
+To what extent do you believe that women's participation in collecting and using water contributes to the sustainability of water resources?,No contribution,5
+"Are you changing crop varieties regularly to cope with climate change? If yes, mention the varieties",Yes,1
+"Are you changing crop varieties regularly to cope with climate change? If yes, mention the varieties",No,5
+"Are you changing crop varieties regularly to cope with climate change? If yes, mention the varieties",Others,3
+"Do women have access to climate risk information through local institutions like SHGs, collectives Panchayats? ",Yes,1
+"Do women have access to climate risk information through local institutions like SHGs, collectives Panchayats? ",No,5
+"Do women have access to climate risk information through local institutions like SHGs, collectives Panchayats? ",May be,3
+"Who in your household is primarily responsible for ensuring that your family has access to food and agricultural inputs, secure shelter, and mobility to escape during extreme events?",Men,3
+"Who in your household is primarily responsible for ensuring that your family has access to food and agricultural inputs, secure shelter, and mobility to escape during extreme events?",Women,3
+"Who in your household is primarily responsible for ensuring that your family has access to food and agricultural inputs, secure shelter, and mobility to escape during extreme events?",Both,1
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",Very low,5
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",Low,4
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",Moderate,3
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",High,2
+"To what extent do women feel in control of their future, make plans, set priorities, and adapt to broader changes in their environment in your village? ",Very high,1
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",Very low,5
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",Low,4
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",Moderate,3
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",High,2
+"To what extent do you think that the knowledge, skills and resources of women is a necessity to ensure the sustainable implementation of innovative strategies to support adaptation? ",Very High,1
+Who in your opinion is more likely to make decisions on innovations for institutional support? ,Men,4
+Who in your opinion is more likely to make decisions on innovations for institutional support? ,Women,3
+Who in your opinion is more likely to make decisions on innovations for institutional support? ,Both,1
+Who in your opinion is more likely to make decisions on innovations for institutional support? ,None,5
+Who in your village have more Awareness on dissemination of Climate Risk Information at field-level?,Men,4
+Who in your village have more Awareness on dissemination of Climate Risk Information at field-level?,Women,2
+Who in your village have more Awareness on dissemination of Climate Risk Information at field-level?,Both,1
+Who in your village have more Awareness on dissemination of Climate Risk Information at field-level?,None,5
