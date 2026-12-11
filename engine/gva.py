@@ -119,24 +119,33 @@ def score_responses(survey: pd.DataFrame, cfg: GVAConfig) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- step 2
-def village_averages(scored: pd.DataFrame) -> pd.DataFrame:
+def village_averages(scored: pd.DataFrame, strict_excel: bool = True) -> pd.DataFrame:
     """Mean mark per village for every numeric question.
 
-    Mirrors the workbook exactly: a column counts as numeric when the first
-    respondent's value is numeric, and the divisor is the number of
-    respondents in the village (blank answers count as zero).
+    strict_excel=True mirrors the workbook exactly: a column counts as numeric
+    when the first respondent's value is numeric, and the divisor is the number
+    of respondents in the village (blank or unscored answers count as zero).
+
+    strict_excel=False (used for mapped surveys): a column counts when any
+    answer is scored, and unscored answers are treated as missing, not zero.
     """
     first = scored.iloc[0]
-    cols = [
-        c for c in scored.columns
-        if c != VILLAGE_COL and c not in EXCLUDED_FROM_AVERAGES and _is_num(first[c])
-    ]
     df = scored.copy()
     df["_v"] = df[VILLAGE_COL].astype(str).str.strip()
     df = df[df["_v"] != ""]
-    num = df[cols].apply(lambda s: pd.to_numeric(s, errors="coerce")).fillna(0.0)
-    num["_v"] = df["_v"]
-    res = num.groupby("_v", sort=False).sum().div(num.groupby("_v", sort=False).size(), axis=0)
+    if strict_excel:
+        cols = [c for c in scored.columns
+                if c != VILLAGE_COL and c not in EXCLUDED_FROM_AVERAGES and _is_num(first[c])]
+        num = df[cols].apply(lambda s: pd.to_numeric(s, errors="coerce")).fillna(0.0)
+        num["_v"] = df["_v"]
+        res = num.groupby("_v", sort=False).sum().div(num.groupby("_v", sort=False).size(), axis=0)
+    else:
+        pool = [c for c in scored.columns[1:] if c != VILLAGE_COL and c not in EXCLUDED_FROM_AVERAGES]
+        num = df[pool].apply(lambda s: pd.to_numeric(s.map(lambda v: v if _is_num(v) else None),
+                                                     errors="coerce"))
+        num = num.loc[:, num.notna().any()]
+        num["_v"] = df["_v"]
+        res = num.groupby("_v", sort=False).mean()
     res.index.name = "Village"
     return res
 
@@ -233,9 +242,10 @@ def adaptation_plan(drivers: dict, avgs: pd.DataFrame, cfg: GVAConfig) -> dict:
 
 
 # ---------------------------------------------------------------- one call
-def run_gva(survey: pd.DataFrame, cfg: GVAConfig, threshold_override: float | None = None) -> dict:
+def run_gva(survey: pd.DataFrame, cfg: GVAConfig, threshold_override: float | None = None,
+            strict_excel: bool = True) -> dict:
     scored = score_responses(survey, cfg)
-    avgs = village_averages(scored)
+    avgs = village_averages(scored, strict_excel)
     index = vulnerability_index(avgs, cfg)
     drivers, summary = vulnerability_drivers(avgs, cfg, threshold_override)
     plan = adaptation_plan(drivers, avgs, cfg)
