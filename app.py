@@ -5,12 +5,19 @@ Run locally:  streamlit run app.py
 from pathlib import Path
 
 import pandas as pd
+import hashlib
+
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
 from engine.finance import finance_table, load_sources
 from engine.gva import GVAConfig, load_survey, run_gva
+from engine.mapping import (CATS, IGNORE, LENSES, NEW, S_MATCH, S_NEW, S_PROFILE, S_SIMILAR, S_TEXT,
+                            S_VILLAGE, build_mapped, check_survey, coverage, guess_village_col,
+                            is_template_format, profile_apply, profile_dump, scoring_sheet,
+                            template_questions)
+from engine.mapping import _answers
 from engine.report import village_report
 
 ROOT = Path(__file__).parent
@@ -35,13 +42,35 @@ def get_config():
     return GVAConfig.from_folder(ROOT / "config"), load_sources(ROOT / "config")
 
 
-@st.cache_data
-def compute(survey: pd.DataFrame, threshold):
-    cfg, _ = get_config()
-    return run_gva(survey, cfg, threshold)
+def _sig(*parts) -> str:
+    return hashlib.md5(repr(parts).encode()).hexdigest()
+
+
+def _answer_frame(col: str) -> pd.DataFrame:
+    counts = st.session_state.answer_counts[col]
+    m0 = st.session_state.marks0[col]
+    return pd.DataFrame({"Answer": list(m0.keys()),
+                         "Responses": [int(counts.get(a, 0)) for a in m0],
+                         "Mark (1-5)": [m0[a] for a in m0]})
+
+
+def _current_marks() -> dict:
+    """Proposed marks with every user edit applied (including questions not on screen)."""
+    out = {}
+    for i, col in enumerate(st.session_state.marks0):
+        m = dict(st.session_state.marks0[col])
+        keys = list(m.keys())
+        state = st.session_state.get(f"ans_{st.session_state.gen}_{i}", {})
+        for r, ch in state.get("edited_rows", {}).items():
+            if "Mark (1-5)" in ch and int(r) < len(keys):
+                v = ch["Mark (1-5)"]
+                m[keys[int(r)]] = None if v is None or pd.isna(v) else float(v)
+        out[col] = m
+    return out
 
 
 cfg, sources = get_config()
+TEMPLATE_COLS = list(load_survey(ROOT / "data" / "sample_survey_mssrf.csv").columns)
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
@@ -56,7 +85,11 @@ with st.sidebar:
     else:
         survey = load_survey(up)
     st.download_button("Download survey template",
-                       survey.head(0).to_csv(index=False).encode(), "sama_survey_template.csv")
+                       pd.DataFrame(columns=TEMPLATE_COLS).to_csv(index=False).encode(),
+                       "sama_survey_template.csv")
+    prof = st.file_uploader("Mapping profile (optional)", type=["json"], key="prof",
+                            help="Reuse a saved question mapping for this survey version, "
+                                 "for example one profile per state or questionnaire version.")
     st.subheader("2. Driver threshold")
     use_default = st.toggle("Use tool default (score above 4)", value=True)
     thr = None if use_default else st.slider("Flag a question as a driver when its village score is above",
@@ -66,29 +99,146 @@ with st.sidebar:
     st.divider()
     st.caption("Developed by **EnvisTek Environment & Climate Services**  \n[envistek.in](https://envistek.in)")
 
-try:
-    R = compute(survey, thr)
-except Exception as e:  # friendly message for wrong files
-    st.error(f"Could not process this file. Please use the survey template columns. Details: {e}")
-    st.stop()
+# ---------------------------------------------------------------- check the survey against the template
+vcol_default = guess_village_col(survey)
+vcol = st.session_state.get("vcol_pick", vcol_default)
+if vcol not in survey.columns:
+    vcol = vcol_default
+sig = _sig(getattr(up, "name", "sample"), survey.shape, tuple(survey.columns), vcol,
+           getattr(prof, "name", None), getattr(prof, "size", None))
+if st.session_state.get("sig") != sig:
+    qmap0, marks0 = check_survey(survey, cfg, vcol, profile_cols=TEMPLATE_COLS)
+    if prof is not None:
+        try:
+            qmap0, marks0, pv = profile_apply(prof.getvalue(), qmap0, marks0)
+        except Exception as e:  # noqa: BLE001
+            st.sidebar.error(f"Could not read the mapping profile: {e}")
+    order = {S_NEW: 0, S_SIMILAR: 1, S_MATCH: 2, S_PROFILE: 3, S_TEXT: 4, S_VILLAGE: 5}
+    qmap0 = qmap0.assign(_o=qmap0["Status"].map(order), _c=(qmap0["Check"] == "").astype(int))
+    qmap0 = qmap0.sort_values(["_o", "_c"], kind="stable").drop(columns=["_o", "_c"]).reset_index(drop=True)
+    st.session_state.update(sig=sig, qmap0=qmap0, marks0=marks0,
+                            gen=st.session_state.get("gen", 0) + 1,
+                            template=is_template_format(qmap0),
+                            answer_counts={c: _answers(survey[c]).to_dict() for c in marks0})
 
-idx, avgs, drivers, summ, plan = R["index"], R["averages"], R["drivers"], R["driver_summary"], R["plan"]
-villages = list(idx.index)
+qmap0, template_mode = st.session_state.qmap0, st.session_state.template
 
 # ---------------------------------------------------------------- header
 st.markdown("<div class='sama-title'>SAMA-Adapt</div>", unsafe_allow_html=True)
 st.markdown("<p class='sama-tag'>From household survey to gender-responsive adaptation plan to finance, "
             "in one flow.</p>", unsafe_allow_html=True)
-c = st.columns(4)
+head = st.container()
+banner = st.container()
+
+tabs = st.tabs(["⓪ Check & Map", "① Assess", "② Prioritise", "③ Plan", "④ Finance", "Method & About"])
+
+# ---------------------------------------------------------------- 0 check & map
+with tabs[0]:
+    st.markdown("<div class='sama-step'><b>Check & Map:</b> SAMA-Adapt compares the uploaded survey with the "
+                "template. Matching questions are scored automatically. For reworded or new questions, "
+                "you decide which component each one belongs to and how each answer is scored.</div>",
+                unsafe_allow_html=True)
+    st.write("")
+    customise = False
+    if template_mode:
+        st.success("This survey matches the template exactly. It is scored the same way as the original "
+                   "Excel tool.")
+        customise = st.toggle("Customise the mapping anyway", value=False)
+    if not template_mode or customise:
+        st.selectbox("Which column holds the village name?", list(survey.columns),
+                     index=list(survey.columns).index(vcol), key="vcol_pick")
+        st.markdown("**Step A: assign each question.** Rows that need attention come first. "
+                    "*Use as* links a question to a template question (its actions and threshold carry over), "
+                    "marks it as a *New indicator*, or ignores it.")
+        qopts = [IGNORE, NEW] + template_questions(cfg)
+        qmap = st.data_editor(
+            qmap0, key=f"qmap_{st.session_state.gen}", hide_index=True, width="stretch", height=430,
+            disabled=["Survey question", "Status", "Answers scored %", "Check", "Closest template question",
+                      "Similarity %", "Distinct answers"],
+            column_config={
+                "Survey question": st.column_config.TextColumn(width="large"),
+                "Check": st.column_config.TextColumn(width="medium"),
+                "Use as": st.column_config.SelectboxColumn(options=qopts, width="large"),
+                "Category": st.column_config.SelectboxColumn(options=CATS),
+                "Gender lens": st.column_config.SelectboxColumn(options=LENSES),
+                "Answers scored %": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%d%%"),
+            })
+        marks = _current_marks()
+
+        st.markdown("**Step B: score the answers.** 5 = most vulnerable, 1 = least vulnerable. "
+                    "Leave a mark blank to skip that answer (it is treated as missing, not as zero).")
+        live = qmap[(qmap["Use as"] != IGNORE) & (qmap["Status"] != S_VILLAGE)]
+        if live.empty:
+            st.info("No questions are in use yet. Assign at least one question in Step A.")
+        else:
+            def _label(r):
+                miss = sum(1 for v in marks[r["Survey question"]].values() if v is None)
+                flag = "⚠ " if miss or "confirm" in r["Check"] or "approximately" in r["Check"] else "✓ "
+                return flag + r["Survey question"]
+            labels = {_label(r): r["Survey question"] for _, r in live.iterrows()}
+            pick = labels[st.selectbox("Question", list(labels.keys()))]
+            i = list(st.session_state.marks0).index(pick)
+            info = qmap0.set_index("Survey question").loc[pick]
+            if info["Check"]:
+                st.caption(f"Check: {info['Check']}")
+            if info["Use as"] not in (IGNORE, NEW):
+                key = cfg.question_answers[cfg.question_answers.iloc[:, 0].str.strip() == info["Use as"]]
+                if not key.empty:
+                    with st.expander("Template answer key for this question"):
+                        st.dataframe(key.iloc[:, 1:3], hide_index=True, width="stretch")
+            st.data_editor(_answer_frame(pick), key=f"ans_{st.session_state.gen}_{i}", hide_index=True,
+                           width="stretch", disabled=["Answer", "Responses"],
+                           column_config={"Mark (1-5)": st.column_config.NumberColumn(
+                               min_value=1, max_value=5, step=1)})
+            marks = _current_marks()
+
+        cv = coverage(qmap.assign(**{"Answers scored %": qmap0["Answers scored %"]}))
+        k = st.columns(4)
+        k[0].metric("Questions in file", cv["columns"])
+        k[1].metric("In use", cv["used"])
+        k[2].metric("Need a category", cv["needs_category"])
+        k[3].metric("Matched to template", cv["matched"] + cv["similar"])
+
+        d = st.columns(2)
+        d[0].download_button("⬇ Save mapping profile (JSON)", profile_dump(qmap, marks, vcol),
+                             "sama_mapping_profile.json", "application/json",
+                             help="Load it later from the sidebar to reuse this mapping.")
+        d[1].download_button("⬇ Scoring sheet for review (CSV)",
+                             scoring_sheet(qmap, marks).to_csv(index=False).encode("utf-8-sig"),
+                             "sama_scoring_sheet.csv", "text/csv",
+                             help="Question, answer and mark for every scored answer, to cross-check offline.")
+
+# ---------------------------------------------------------------- run the analysis
+try:
+    if template_mode and not customise:
+        R = run_gva(survey, cfg, thr)
+        idx_cfg = cfg
+    else:
+        survey_m, idx_cfg, warns = build_mapped(survey, cfg, qmap, marks, vcol)
+        for w in warns:
+            banner.warning(w)
+        if survey_m.shape[1] <= 2:
+            banner.warning("No questions are mapped yet. Open ⓪ Check & Map to assign questions.")
+            st.stop()
+        R = run_gva(survey_m, idx_cfg, thr, strict_excel=False)
+        banner.info(f"This survey differs from the template. Results use the mapping in ⓪ Check & Map: "
+                    f"{cv['used']} questions in use, {cv['needs_category']} still need a category. "
+                    "Please review the mapping before sharing results.")
+except Exception as e:  # friendly message for wrong files
+    st.error(f"Could not process this file. Details: {e}")
+    st.stop()
+
+idx, avgs, drivers, summ, plan = R["index"], R["averages"], R["drivers"], R["driver_summary"], R["plan"]
+villages = list(idx.index)
+
+c = head.columns(4)
 c[0].metric("Villages assessed", len(villages))
 c[1].metric("Households", f"{len(survey):,}")
 c[2].metric("Indicators scored", avgs.shape[1])
 c[3].metric("Villages with priority drivers", len(drivers))
 
-tabs = st.tabs(["① Assess", "② Prioritise", "③ Plan", "④ Finance", "Method & About"])
-
 # ---------------------------------------------------------------- 1 assess
-with tabs[0]:
+with tabs[1]:
     st.markdown("<div class='sama-step'><b>Assess:</b> vulnerability index for each village, split into "
                 "gender-specific and non-gender indicators, following the IPCC AR5 framing of "
                 "Exposure, Sensitivity and Adaptive Capacity. Scores run 1 (low) to 5 (high vulnerability).</div>",
@@ -127,7 +277,7 @@ with tabs[0]:
         st.caption("Add a village locations CSV in the sidebar to see the vulnerability map.")
 
 # ---------------------------------------------------------------- 2 prioritise
-with tabs[1]:
+with tabs[2]:
     st.markdown("<div class='sama-step'><b>Prioritise:</b> survey questions where the village score crosses "
                 "the threshold become vulnerability drivers.</div>", unsafe_allow_html=True)
     st.write("")
@@ -147,7 +297,7 @@ with tabs[1]:
         st.plotly_chart(f3, width="stretch")
 
 # ---------------------------------------------------------------- 3 plan
-with tabs[2]:
+with tabs[3]:
     st.markdown("<div class='sama-step'><b>Plan:</b> each driver is linked to water and agriculture "
                 "adaptation actions, plus community strategies from participatory (PRA) sessions.</div>",
                 unsafe_allow_html=True)
@@ -162,7 +312,7 @@ with tabs[2]:
                 st.markdown(f"{i}. {p}")
 
 # ---------------------------------------------------------------- 4 finance
-with tabs[3]:
+with tabs[4]:
     st.markdown("<div class='sama-step'><b>Finance:</b> each action is matched to indicative funding windows "
                 "(government schemes, CSR, development and climate finance). Add a rough cost to build a "
                 "fundable village investment plan.</div>", unsafe_allow_html=True)
@@ -196,9 +346,12 @@ with tabs[3]:
                    "Check current scheme guidelines and eligibility before preparing proposals.")
 
 # ---------------------------------------------------------------- about
-with tabs[4]:
+with tabs[5]:
     st.markdown("""
 ### How SAMA-Adapt works
+0. **Check & Map:** the survey is compared with the template. Matching questions are scored automatically;
+   reworded or new questions are assigned to a component and gender lens by the user, who also scores
+   their answers. Mappings can be saved as a profile and reused for the same questionnaire version.
 1. **Score:** each survey answer is converted to a vulnerability mark (1 to 5) using a transparent answer key.
 2. **Average:** marks are averaged for each village.
 3. **Index:** questions are grouped into Exposure, Sensitivity and Adaptive Capacity, and tagged as

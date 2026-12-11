@@ -107,3 +107,23 @@ SAMA-Adapt/
 - Login, multi-project storage and state-level dashboards (needs a small paid server)
 
 Funding windows shown in the app are indicative matches to start planning conversations. Always check current scheme guidelines and eligibility.
+
+
+## Surveys that differ from the template (Check & Map)
+
+Field surveys often use an older questionnaire, reworded questions or new questions.
+The **⓪ Check & Map** tab handles this:
+
+1. Every column is compared with the template: *Matches template*, *Wording differs* (closest template
+   question suggested), *New question*, or *ID / free text*.
+2. **Step A:** for each question choose *Use as* (a template question, a *New indicator*, or *Ignore*),
+   plus its Category and Gender lens.
+3. **Step B:** score each answer from 1 (least vulnerable) to 5 (most vulnerable). Blank = missing.
+   Answers that differ only in spacing or case are matched automatically; approximate matches and
+   1 to 5 numbers are flagged in the *Check* column for review.
+4. Save the mapping as a **profile (JSON)** and load it from the sidebar next time, for example one
+   profile per state or questionnaire version. A **scoring sheet (CSV)** can be downloaded for
+   offline cross-checking.
+
+Surveys that match the template exactly are still scored exactly like the Excel workbook.
+For mapped surveys, unscored answers are treated as missing rather than zero.
